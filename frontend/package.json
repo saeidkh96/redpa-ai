@@ -6,10 +6,10 @@
     "dev": "next dev -p 3001",
     "build": "next build",
     "start": "next start -p 3001",
-    "lint": "next lint"
+    "lint": "oxlint --react-plugin --nextjs-plugin app components lib"
   },
   "dependencies": {
-    "next": "^16.3.5",
+    "next": "^16.5.3",
     "react": "19.2.1",
     "react-dom": "19.2.1"
   },
@@ -17,6 +17,7 @@
     "@types/node": "22.15.3",
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.3",
+    "oxlint": "1.98.0",
     "typescript": "5.8.3"
   }
 }
