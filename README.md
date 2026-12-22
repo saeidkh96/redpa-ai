@@ -9,10 +9,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Release-v19.7.0-success" alt="Release">
+  <img src="https://img.shields.io/badge/Edition-2.0-success" alt="Platform edition">
   <img src="https://img.shields.io/badge/Python-3.13-blue" alt="Python">
-  <img src="https://img.shields.io/badge/FastAPI-0.140.0-009688" alt="FastAPI">
-  <img src="https://img.shields.io/badge/Next.js-16.3.0-black" alt="Next.js">
+  <img src="https://img.shields.io/badge/FastAPI-Backend-009688" alt="FastAPI">
+  <img src="https://img.shields.io/badge/Next.js-16-black" alt="Next.js">
   <img src="https://img.shields.io/badge/LangGraph-Agentic_Runtime-6C63FF" alt="LangGraph">
   <img src="https://img.shields.io/badge/Langfuse-LLM_Tracing-orange" alt="Langfuse">
   <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License">
@@ -23,6 +23,14 @@
 > **RedPA AI is a production-oriented platform for governed agentic workflows: agents can reason, retrieve, delegate, evaluate, and recommend actions, while policy, Human-in-the-Loop approval, auditability, and recovery controls decide what may execute.**
 
 RedPA AI is an engineering portfolio project that brings together a FastAPI control plane, a provider-agnostic model gateway, RAG, LangGraph-style workflows, MCP tools, A2A specialist agents, durable execution, and observability.
+
+## Platform edition 2.0
+
+**Public portfolio edition: 2.0 | Historical engineering release: v20.0.0**
+
+Edition 2.0 consolidates the platform capabilities developed through the V20 engineering milestone into a single portfolio presentation. Existing Git tags, package versions, deployment identifiers, and historical evidence retain their original numbering. This is a documentation edition, not a new semantic-versioned software release.
+
+The V20 release records a dedicated AWS production deployment validation and a regression baseline of **437 passing tests**. These are historical validation results, not a claim that the cloud environment is currently running.
 
 ## What it demonstrates
 
@@ -35,10 +43,6 @@ RedPA AI is an engineering portfolio project that brings together a FastAPI cont
 - **LLM observability** — Langfuse traces model requests, routed provider attempts, token usage, latency, output, and failures.
 
 ## Architecture
-
-<p align="center">
-  <img src="docs/images/architecture-v19-7.png" width="100%" alt="RedPA AI v19.7.0 architecture">
-</p>
 
 ```mermaid
 flowchart TD
@@ -76,6 +80,41 @@ flowchart TD
 - incident diagnosis, remediation proposals, recovery verification, and controlled rejoin
 - evaluation, reliability, analytics, and enterprise-integration contracts
 
+### Enterprise control plane and continuous improvement
+
+- Next.js / React / TypeScript control plane for agent management, run history, policy, evaluations, events, and model gateway.
+- Persistent execution evidence, latency and fallback analytics, quality gates, regression evaluation, and rollout decisions.
+- Trusted agent registry, adaptive governance recommendations, security and compliance evidence, and cloud readiness assessment.
+- Research workflows, enterprise connector contracts, background workers, scheduling, and event outbox publishing.
+- Power Automate-compatible approval callbacks, Copilot Studio REST action contracts, Power BI-friendly JSON and Excel-compatible CSV exports. Live Microsoft tenant integration is not claimed.
+
+## AWS deployment and release evidence
+
+```mermaid
+flowchart LR
+    Client --> ALB[Application Load Balancer]
+    ALB --> ECS[ECS Fargate: 2-4 tasks]
+    ECR[Amazon ECR] --> ECS
+    Secrets[Secrets Manager] --> ECS
+    ECS --> RDS[(Private PostgreSQL RDS)]
+    ECS --> CW[CloudWatch]
+    Scale[Application Auto Scaling] -.-> ECS
+    CW --> SNS[SNS alerts]
+```
+
+V20 documents separate Pulumi development and production stacks, ECR image promotion, ECS autoscaling, private encrypted RDS, CloudWatch alarms, SNS alert routing, and startup security hardening.
+
+| Recorded V20 validation | Result |
+|---|---|
+| Regression suite | 437 passed |
+| ECS desired / running tasks | 2 / 2 |
+| Autoscaling range | 2–4 tasks |
+| Production liveness | Healthy at validation |
+| Pulumi production preview | 39 resources unchanged |
+| Secret scan and AWS IaC compile | PASS |
+
+See [V20 deployment evidence](docs/V20_ENTERPRISE_PRODUCTION.md) and [CHANGELOG](CHANGELOG.md). These results describe the recorded release validation; they have not been rerun for this README update.
+
 ## Observability
 
 RedPA uses complementary observability tools:
@@ -97,9 +136,10 @@ Langfuse is integrated at the central Model Gateway, so every supported provider
 | Agentic AI | LangGraph, LangChain Core, RAG, MCP, A2A |
 | Model providers | Ollama, OpenAI-compatible APIs, Anthropic, Gemini |
 | Data | PostgreSQL, Qdrant, Redis |
-| Frontend | Next.js, TypeScript |
+| Frontend | Next.js, React, TypeScript |
 | Observability | Langfuse, OpenTelemetry, Prometheus, Tempo, Grafana |
-| Delivery | Docker Compose, GitHub Actions, Kubernetes/Helm and Pulumi reference assets |
+| Delivery | Docker Compose, GitHub Actions, Pulumi, Kubernetes/Helm reference assets |
+| AWS | ECS/Fargate, ECR, ALB, RDS, Secrets Manager, CloudWatch, SNS, Application Auto Scaling |
 
 ## Quick start
 
@@ -186,10 +226,14 @@ For a local integration smoke test, confirm Docker Compose services are healthy,
 | [docs/TESTING.md](docs/TESTING.md) | test guidance |
 | [docs/operations.md](docs/operations.md) | operations concepts |
 | [docs/roadmap.md](docs/roadmap.md) | project roadmap |
+| [docs/V20_ENTERPRISE_PRODUCTION.md](docs/V20_ENTERPRISE_PRODUCTION.md) | AWS deployment and release evidence |
+| [docs/V16_AGENT_EVALUATION_AND_CONTINUOUS_IMPROVEMENT_STAGE1_10.md](docs/V16_AGENT_EVALUATION_AND_CONTINUOUS_IMPROVEMENT_STAGE1_10.md) | continuous evaluation |
+| [docs/V18_4_MICROSOFT_ENTERPRISE_INTEGRATION.md](docs/V18_4_MICROSOFT_ENTERPRISE_INTEGRATION.md) | Microsoft integration contracts |
+| [CHANGELOG.md](CHANGELOG.md) | historical engineering releases |
 
 ## Scope and boundaries
 
-RedPA AI is a portfolio and learning project. It contains cloud, Kubernetes, Helm, and Pulumi assets, but their presence does not claim a currently deployed production system. Deployments, credentials, domains, security reviews, and operational guarantees must be independently validated for any real-world use.
+RedPA AI is a portfolio and learning project with documented AWS deployment validation. Current live availability is not asserted. V20 does not claim HTTPS/custom-domain ingress, WAF, Multi-AZ RDS, regional failover, multi-region HA, or SLA/SLO guarantees. RDS backup retention was one day. Kubernetes/Helm and Azure/Pulumi remain reference paths unless independently validated. Deployments, credentials, security reviews, and operational guarantees must be independently validated for real-world use.
 
 ## License
 
